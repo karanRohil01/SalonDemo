@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Salon - Luxury Beauty & Bridal Studio in Hisar</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* --- Professional Light Theme for Demo Salon --- */
+
+        :root {
+            --font-brand: 'Great Vibes', cursive;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            
+            --color-bg: #FCF8F3; /* Warm Ivory */
+            --color-text: #3D3D3D; /* Dark Charcoal */
+            --color-gold: #B59410; /* Deeper, Rich Gold */
+            --color-rose: #A94442; /* Deep, Dusty Rose */
+            --color-white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.8;
+            font-weight: 400;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-rose), var(--color-gold));
+        }
+        
+        p {
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-brand {
+            background-color: var(--color-rose);
+            color: var(--color-white);
+            border: 2px solid var(--color-rose);
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(169, 68, 66, 0.2);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-brand:hover {
+            background-color: pink;
+            color: var(--color-rose);
+            transform: scale(1.05);
+            text-decoration: none;
+        }
+
+        /* --- Animations --- */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background-color: var(--color-bg);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        .navbar-brand {
+            font-family: var(--font-brand);
+            font-size: 2.2rem;
+            color: var(--color-text) !important;
+        }
+        .navbar-nav .nav-link {
+            color: var(--color-text) !important;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--color-gold) !important;
+        }
+        
+        /* --- Hero Section --- */
+        #hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        #hero .brand-name {
+            font-family: var(--font-brand);
+            font-size: 7rem;
+            font-weight: 400;
+            color: var(--color-white);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 1rem;
+        }
+        #hero h2 {
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+        
+        /* --- General Section Styling --- */
+        section {
+            padding: 100px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+        }
+        
+        /* --- Services Section --- */
+        .service-card {
+            background: var(--color-white);
+            border: 1px solid #eee;
+            padding: 40px 30px;
+            border-radius: 10px;
+            transition: all 0.4s ease;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+        .service-card .icon {
+            font-size: 3rem;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+        }
+
+        /* --- Gallery Section --- */
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+        }
+        .gallery-item img {
+            transition: transform 0.4s ease;
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* --- Before/After Image Slider --- */
+        #our-work {
+             background-color: #EAE0D5;
+        }
+        .comparison-container {
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            max-width: 700px;
+            margin: 20px auto;
+            width: 100%;
+        }
+        .comparison-figure {
+            margin: 0;
+            position: relative;
+            line-height: 0;
+        }
+        .comparison-figure > img {
+            width: 100%;
+            height: auto;
+            display: block;
+            min-height: 300px;
+            object-fit: cover;
+        }
+        .comparison-image-after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            border-right: 3px solid var(--color-white);
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        .comparison-image-after img {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            max-width: none;
+            object-fit: cover;
+            transform: translateX(0);
+        }
+        .comparison-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: ew-resize;
+            z-index: 10;
+        }
+        .comparison-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 3px;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.1);
+            cursor: ew-resize;
+        }
+        .comparison-slider::-moz-range-thumb {
+            width: 3px;
+            height: 100%;
+            border: none;
+            background: rgba(0, 0, 0, 0.1);
+            cursor: ew-resize;
+        }
+
+        /* --- Pricing Section --- */
+        .pricing-card {
+            background: var(--color-white);
+            border: 1px solid #eee;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        .pricing-card .price {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--color-gold);
+        }
+        
+        /* --- Testimonials Section --- */
+        .testimonial-card {
+            background: var(--color-white);
+            border-left: 5px solid var(--color-gold);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border-radius: 5px;
+        }
+
+        /* --- Contact Section --- */
+        .form-control {
+            background-color: var(--color-white);
+            border-color: #ddd;
+            color: var(--color-text);
+        }
+        .form-control:focus {
+            border-color: var(--color-gold);
+            box-shadow: 0 0 0 0.25rem rgba(181, 148, 16, 0.2);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #EAE0D5;
+        }
+        .social-icons a {
+            color: var(--color-text);
+            font-size: 1.2rem;
+            width: 40px; height: 40px; line-height: 40px;
+            display: inline-block; text-align: center;
+            border: 1px solid #ccc; border-radius: 50%;
+            margin: 0 5px; transition: all 0.3s ease;
+        }
+        .social-icons a:hover {
+            color: var(--color-white);
+            background-color: var(--color-gold);
+            border-color: var(--color-gold);
+        }
+
+        /* --- Floating WhatsApp Button --- */
+        .whatsapp-float {
+            position: fixed; width: 60px; height: 60px;
+            bottom: 30px; right: 30px;
+            background-color: #25d366; color: #FFF;
+            border-radius: 50px; text-align: center;
+            font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            z-index: 100; display: flex; align-items: center; justify-content: center;
+            transition: transform 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1); color: #FFF;
+        }
+        
+        /* --- Responsive Refinements --- */
+
+        /* Large screens - apply popular card scaling */
+        @media (min-width: 992px) {
+            .pricing-card.popular {
+                transform: scale(1.05);
+                border: 2px solid var(--color-gold);
+                box-shadow: 0 0 40px rgba(181, 148, 16, 0.2);
+            }
+        }
+
+        /* Medium screens and below */
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                background: var(--color-bg);
+                padding: 1rem;
+                border-radius: 10px;
+                margin-top: 10px;
+                border: 1px solid #ddd;
+            }
+            .navbar-brand {
+                font-size: 2rem;
+            }
+            #hero {
+                padding-top: 100px;
+                align-items: center;
+                text-align: center;
+            }
+            #hero .brand-name { 
+                font-size: 5.5rem; 
+            }
+            #hero h2 {
+                font-size: 1.3rem;
+            }
+            section { 
+                padding: 80px 0; 
+            }
+            .section-title { 
+                font-size: 2.8rem; 
+            }
+            .pricing-card.popular {
+                border: 2px solid var(--color-gold);
+                box-shadow: 0 0 40px rgba(181, 148, 16, 0.2);
+            }
+        }
+        
+        /* Small screens */
+        @media (max-width: 767.98px) {
+            .section-title { 
+                font-size: 2.5rem; 
+            }
+            #hero .brand-name { 
+                font-size: 4rem; 
+            }
+            #hero h2 { 
+                font-size: 1.2rem; 
+            }
+            section { 
+                padding: 60px 0; 
+            }
+            .service-card {
+                padding: 30px 20px;
+                margin-bottom: 1rem;
+            }
+            .gallery-item img {
+                height: 250px;
+            }
+            .comparison-container {
+                margin: 20px 0;
+            }
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        /* Extra small screens */
+        @media (max-width: 576px) {
+            .container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            .section-title { 
+                font-size: 2.2rem; 
+            }
+            #hero .brand-name { 
+                font-size: 3.5rem;
+                line-height: 1.1; 
+            }
+            #hero h2 {
+                font-size: 1.1rem;
+                margin-bottom: 1.5rem;
+            }
+            .btn-brand {
+                padding: 10px 25px;
+                font-size: 0.9rem;
+            }
+            .service-card {
+                padding: 25px 15px;
+            }
+            .service-card .icon {
+                font-size: 2.5rem;
+            }
+            .gallery-item img {
+                height: 200px;
+            }
+            .pricing-card .price {
+                font-size: 2.5rem;
+            }
+            section {
+                padding: 50px 0;
+            }
+        }
+
+        /* Extra extra small screens */
+        @media (max-width: 375px) {
+            #hero .brand-name { 
+                font-size: 3rem; 
+            }
+            .section-title { 
+                font-size: 2rem; 
+            }
+            .btn-brand {
+                padding: 8px 20px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Ensure no horizontal overflow */
+        .row {
+            margin-left: 0;
+            margin-right: 0;
+        }
+        
+        .col, .col-*, [class*="col-"] {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        /* Fix iframe responsiveness */
+        iframe {
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="100">
+
+    <nav id="mainNavbar" class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Demo Salon</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#our-work">Our Work</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="text-center">
+        <div class="container">
+            <div class="scroll-reveal">
+                <h1 class="brand-name">Demo Salon</h1>
+                <h2 class="my-4 fw-normal">Experience Timeless Indian Elegance</h2>
+                <a href="#contact" class="btn btn-brand">Book Your Appointment</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="row align-items-center g-5 scroll-reveal">
+                <div class="col-lg-6">
+                    <img src="https://images.pexels.com/photos/705255/pexels-photo-705255.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="img-fluid rounded-3" style="box-shadow: var(--shadow);" alt="Indian beauty elements">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="section-title text-start ms-0 mb-4">A Legacy of Beauty</h2>
+                    <p class="lead">Welcome to Demo Salon, a sanctuary of beauty nestled in the heart of Hisar, Haryana.</p>
+                    <p>We are dedicated to celebrating the rich heritage of Indian beauty rituals, blending ancient secrets with cutting-edge modern techniques. Our philosophy is rooted in providing a holistic and luxurious experience that not only enhances your outer beauty but also nurtures your inner well-being. From handcrafted ubtans to advanced skin therapies, every service is a tribute to India's timeless elegance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="background-color: #EAE0D5;">
+        <div class="container text-center">
+            <div class="scroll-reveal">
+                <h2 class="section-title mb-5">Our Exquisite Services</h2>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4"><div class="service-card text-center"><div class="icon"><i class="fas fa-cut"></i></div><h3>Hair Artistry</h3><p>Creative cuts, vibrant colours, and nourishing spa treatments to redefine your tresses.</p></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="service-card text-center"><div class="icon"><i class="fas fa-spa"></i></div><h3>Skin Care</h3><p>Rejuvenating facials and bespoke treatments for a radiant, flawless complexion.</p></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="service-card text-center"><div class="icon"><i class="fas fa-hand-sparkles"></i></div><h3>Nail Couture</h3><p>Luxurious manicures, pedicures, and stunning nail art for perfectly polished hands and feet.</p></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="service-card text-center"><div class="icon"><i class="fas fa-magic"></i></div><h3>Bridal Makeup</h3><p>From subtle day looks to glamorous evening makeovers by our professional artists.</p></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="service-card text-center"><div class="icon"><i class="fas fa-eye"></i></div><h3>Lash & Hair Extensions</h3><p>Enhance your gaze with our premium eyelash services and high-quality hair extensions.</p></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="service-card text-center"><div class="icon"><i class="fas fa-pencil-ruler"></i></div><h3>Mehandi Design</h3><p>Intricate and beautiful traditional Mehandi artistry for weddings and special occasions.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <div class="container text-center">
+            <div class="scroll-reveal">
+                <h2 class="section-title mb-5">Signature Packages</h2>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6 col-lg-4"><div class="card pricing-card h-100 p-4"><h3 class="h4">Aarambh (Basic)</h3><p class="price">₹ 2,499</p><ul class="list-unstyled"><li>Luxury Haircut & Wash</li><li>Classic Manicure</li><li>Fruit Cleanup</li><li>Threading</li></ul><a href="#contact" class="btn btn-brand mt-4">Choose Plan</a></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="card pricing-card popular h-100 p-4"><h3 class="h4">Utsav (Premium)</h3><p class="price">₹ 5,999</p><ul class="list-unstyled"><li>Global Hair Color (Ammonia-free)</li><li>Spa Pedicure & Manicure</li><li>De-Tan Body Polishing</li><li>Premium Facial</li></ul><a href="#contact" class="btn btn-brand mt-4">Choose Plan</a></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="card pricing-card h-100 p-4"><h3 class="h4">Vivah (Bridal)</h3><p class="price">₹ 29,999</p><ul class="list-unstyled"><li>Consultation & Trial</li><li>HD Airbrush Makeup</li><li>Elaborate Bridal Hairstyle</li><li>Saree/Lehenga Draping</li></ul><a href="#contact" class="btn btn-brand mt-4">Choose Plan</a></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="gallery" style="background-color: #EAE0D5;">
+        <div class="container text-center">
+            <div class="scroll-reveal">
+                <h2 class="section-title mb-5">Our Gallery</h2>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1747847472156-82c4cf8338c8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8QnJpZGFsJTIwbG9va3xlbnwwfHwwfHx8MA%3D%3D" class="img-fluid" alt="Bridal look"></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1723879371709-17908244d70a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fEhhaXJzdHlsaW5nfGVufDB8fDB8fHww" class="img-fluid" alt="Hairstyling"></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1571290274554-6a2eaa771e5f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bmFpbCUyMGFydHxlbnwwfHwwfHx8MA%3D%3D" class="img-fluid" alt="Nail art"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="our-work">
+        <div class="container text-center">
+            <div class="scroll-reveal">
+                <h2 class="section-title mb-5">Our Transformations</h2>
+                <p class="mb-5">See the real magic our artists perform. Drag the slider to reveal the stunning transformation that defines our passion for beauty.</p>
+
+                <div class="comparison-container mx-auto">
+                    <figure class="comparison-figure">
+                      <div id="comparisonImageAfter" class="comparison-image-after">
+                        <img src="before.png" alt="After hair transformation">
+                      </div>
+                      <img src="image.png" alt="Before hair transformation">
+                    </figure>
+                    <input type="range" min="0" max="100" value="50" id="comparisonSlider" class="comparison-slider" aria-label="Percentage of after image shown">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <div class="scroll-reveal text-center">
+                <h2 class="section-title mb-5">Words from Our Clients</h2>
+            </div>
+            <div id="testimonialCarousel" class="carousel slide scroll-reveal" data-bs-ride="carousel">
+                <div class="carousel-inner mx-auto" style="max-width: 800px;">
+                    <div class="carousel-item active"><div class="testimonial-card text-center"><p class="fs-5 fst-italic">"My bridal makeup was absolutely magical! Demo Salon made me feel like a queen on my wedding day. The professionalism and attention to detail were outstanding."</p><div class="mt-3"><p class="mb-0 fw-bold h5" style="color:var(--color-gold);">Priya Sharma</p><p class="small text-muted">Hisar</p></div></div></div>
+                    <div class="carousel-item"><div class="testimonial-card text-center"><p class="fs-5 fst-italic">"I've never been happier with a haircut. The stylist understood exactly what I wanted and gave me a modern look that's easy to manage. Highly recommended!"</p><div class="mt-3"><p class="mb-0 fw-bold h5" style="color:var(--color-gold);">Aarav Singh</p><p class="small text-muted">Chandigarh</p></div></div></div>
+                    <div class="carousel-item"><div class="testimonial-card text-center"><p class="fs-5 fst-italic">"The facial was so relaxing and my skin has never felt better. The ambience is so luxurious and calming. It's my go-to place for pampering now."</p><div class="mt-3"><p class="mb-0 fw-bold h5" style="color:var(--color-gold);">Sunita Rao</p><p class="small text-muted">Delhi</p></div></div></div>
+                </div>
+                <div class="carousel-indicators position-static mt-4">
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background-color: #EAE0D5;">
+        <div class="container">
+            <div class="text-center scroll-reveal">
+                 <h2 class="section-title mb-5">Get In Touch</h2>
+            </div>
+            <div class="row g-5 scroll-reveal">
+                <div class="col-lg-6">
+                    <h3>Send us a Query</h3>
+                    <form>
+                        <div class="mb-3"><input type="text" class="form-control p-2" placeholder="Your Name"></div>
+                        <div class="mb-3"><input type="email" class="form-control p-2" placeholder="Your Email"></div>
+                        <div class="mb-3"><textarea rows="5" class="form-control p-2" placeholder="Your Message"></textarea></div>
+                        <button type="submit" class="btn btn-brand">Submit</button>
+                    </form>
+                </div>
+                <div class="col-lg-6">
+                    <h3>Visit Us</h3>
+                    <p><i class="fas fa-map-marker-alt fa-fw me-2" style="color:var(--color-gold);"></i>123 Regal Plaza, Red Square Market, Hisar, Haryana</p>
+                    <p><i class="fas fa-phone fa-fw me-2" style="color:var(--color-gold);"></i>+91 98765 43210</p>
+                    <p><i class="fas fa-envelope fa-fw me-2" style="color:var(--color-gold);"></i>bookings@demosalon.com</p>
+                    <div class="mt-4">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d111551.9839215033!2d75.64718239726562!3d29.156942!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391232d807664687%3A0x8675444b43f75231!2sHisar%2C%20Haryana!5e0!3m2!1sen!2sin!4v1692281898123!5m2!1sen!2sin" width="100%" height="250" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4">
+        <div class="container text-center">
+            <div class="social-icons mb-3">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="mb-0">© 2025 Demo Salon. All Rights Reserved. A tribute to Indian Elegance.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919876543210?text=Hello%20Demo%20Salon!%20I'd%20like%20to%20inquire%20about%20your%20services." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- SCROLL-TRIGGERED ANIMATIONS ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            const sections = document.querySelectorAll('.scroll-reveal');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // --- CLOSE MOBILE NAVBAR ON LINK CLICK ---
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            const navbarCollapse = document.getElementById('navbarNav');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navbarCollapse.classList.contains('show')) {
+                        const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                            toggle: false
+                        });
+                        bsCollapse.hide();
+                    }
+                });
+            });
+
+            // --- BEFORE/AFTER SLIDER LOGIC ---
+            const slider = document.getElementById('comparisonSlider');
+            if (slider) {
+                const afterImage = document.getElementById('comparisonImageAfter');
+                slider.addEventListener('input', (e) => {
+                    afterImage.style.width = e.target.value + '%';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
